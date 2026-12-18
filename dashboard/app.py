@@ -12,7 +12,6 @@ from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
-DB_FILE = DATA_DIR / "searchpilot.db"
 sys.path.insert(0, str(BASE_DIR))
 
 load_dotenv(BASE_DIR / ".env")
@@ -36,7 +35,7 @@ for secret_name in (
         if secret_value:
             os.environ[secret_name] = str(secret_value)
 
-from database.db import initialize_database, get_db
+from database.db import DB_PATH, initialize_database, get_db
 from shared.project_service import create_project, get_project
 from shared.project_runner import run_project
 from shared.ai_engine import ask_ai
@@ -66,7 +65,8 @@ EMPLOYEE_SLUG_MAP = {slug: name for name, slug, _, _ in EMPLOYEES}
 
 
 def get_connection():
-    connection = sqlite3.connect(DB_FILE, timeout=30)
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    connection = sqlite3.connect(DB_PATH, timeout=30)
     connection.row_factory = sqlite3.Row
     return connection
 
