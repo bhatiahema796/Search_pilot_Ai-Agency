@@ -51,6 +51,23 @@ st.set_page_config(
 
 initialize_database()
 
+demo_mode = os.getenv("DEMO_MODE", "").strip().lower() in ("1", "true", "yes")
+if demo_mode:
+    with get_db() as db:
+        project_count = db.execute("SELECT COUNT(*) FROM projects").fetchone()[0]
+    if project_count == 0:
+        create_project(
+            "RocketBean Demo",
+            "https://rocketbean.com/",
+            email="demo@example.com",
+            category="Coffee",
+            country="India",
+            audience="Coffee consumers and businesses",
+            services="Coffee sourcing, roasting and serving",
+            seo_goals="Improve local SEO and answer-engine visibility",
+            competitors=["https://example.com/"],
+        )
+
 EMPLOYEES = [
     ("Project Manager", "project-manager", ":material/manage_accounts:", "Coordinates the agency"),
     ("Keyword Researcher", "keyword-researcher", ":material/search:", "SEO keyword research"),
@@ -125,7 +142,6 @@ if "show_boss_login" not in st.session_state:
 
 expected_user = os.getenv("BOSS_USERNAME")
 expected_password = os.getenv("BOSS_PASSWORD")
-demo_mode = os.getenv("DEMO_MODE", "").strip().lower() in ("1", "true", "yes")
 guest_mode = demo_mode and not st.session_state.show_boss_login
 
 if not demo_mode and (not expected_user or not expected_password):
