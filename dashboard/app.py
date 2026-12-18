@@ -120,19 +120,23 @@ projects, tasks, logs, reports, emails, evidence = load_cached_data()
 
 if "boss_authenticated" not in st.session_state:
     st.session_state.boss_authenticated = False
+if "show_boss_login" not in st.session_state:
+    st.session_state.show_boss_login = False
 
 expected_user = os.getenv("BOSS_USERNAME")
 expected_password = os.getenv("BOSS_PASSWORD")
 demo_mode = os.getenv("DEMO_MODE", "").strip().lower() in ("1", "true", "yes")
+guest_mode = demo_mode and not st.session_state.show_boss_login
 
 if not demo_mode and (not expected_user or not expected_password):
     st.error("Boss login is not configured. Set BOSS_USERNAME and BOSS_PASSWORD in the project .env file.")
     st.stop()
 
-if demo_mode:
-    st.session_state.boss_authenticated = True
+if demo_mode and st.session_state.show_boss_login and (not expected_user or not expected_password):
+    st.error("Boss login is not configured.")
+    st.stop()
 
-if not demo_mode and not st.session_state.boss_authenticated:
+if (not demo_mode or st.session_state.show_boss_login) and not st.session_state.boss_authenticated:
     st.markdown("## Boss Command Center")
     st.caption("SearchPilot AI - autonomous SEO and AEO agency")
     with st.container(border=True):
@@ -289,10 +293,13 @@ def pm_answer(prompt):
 
 with st.sidebar:
     st.markdown("### SearchPilot AI")
-    st.caption("Public guest demo" if demo_mode else "Boss Command Center")
+    st.caption("Public guest demo" if guest_mode else "Boss Command Center")
+    if guest_mode and st.button("Boss login", icon=":material/login:", width="stretch"):
+        st.session_state.show_boss_login = True
+        st.rerun()
     workspace_pages = (
         ["Overview", "Live task board", "Reports", "Employee overview"]
-        if demo_mode
+        if guest_mode
         else [
             "Overview",
             "Assign task",
@@ -310,12 +317,14 @@ with st.sidebar:
         label_visibility="collapsed",
     )
     st.markdown("---")
-    if not demo_mode and st.button("Sign out", icon=":material/logout:", width="stretch"):
+    if not guest_mode and st.button("Sign out", icon=":material/logout:", width="stretch"):
         st.session_state.boss_authenticated = False
+        if demo_mode:
+            st.session_state.show_boss_login = False
         st.rerun()
 
 
-if not projects and page != "Client registration" and not demo_mode:
+if not projects and page != "Client registration" and not guest_mode:
     st.info("Register the first client before using agency operations.")
     page = "Client registration"
 
@@ -441,7 +450,7 @@ elif page == "Live task board":
             st.write("**Status:**", normalize_status(task["status"]))
             st.write("**Output:**", task["output"] or "No output recorded")
             st.write("**Error / block reason:**", task["error"] or "None")
-            if not demo_mode:
+            if not guest_mode:
                 b1, b2, b3 = st.columns(3)
                 if b1.button("Start", key=f"start_{task['task_id']}"):
                     update_task_status(task["task_id"], "In Progress")
