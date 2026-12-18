@@ -117,31 +117,6 @@ def load_cached_data():
 
 projects, tasks, logs, reports, emails, evidence = load_cached_data()
 
-if "boss_authenticated" not in st.session_state:
-    st.session_state.boss_authenticated = False
-
-expected_user = os.getenv("BOSS_USERNAME")
-expected_password = os.getenv("BOSS_PASSWORD")
-
-if not expected_user or not expected_password:
-    st.error("Boss login is not configured. Set BOSS_USERNAME and BOSS_PASSWORD in the project .env file.")
-    st.stop()
-
-if not st.session_state.boss_authenticated:
-    st.markdown("## Boss Command Center")
-    st.caption("SearchPilot AI - autonomous SEO and AEO agency")
-    with st.container(border=True):
-        st.subheader("Boss login")
-        username = st.text_input("Username")
-        password = st.text_input("Password", type="password")
-        if st.button("Sign in", type="primary", width="stretch"):
-            if username == expected_user and password == expected_password:
-                st.session_state.boss_authenticated = True
-                st.rerun()
-            else:
-                st.error("Invalid Boss credentials.")
-    st.stop()
-
 
 def add_chat(employee, role, message):
     with get_db() as db:
@@ -300,9 +275,6 @@ with st.sidebar:
         label_visibility="collapsed",
     )
     st.markdown("---")
-    if st.button("Sign out", icon=":material/logout:", width="stretch"):
-        st.session_state.boss_authenticated = False
-        st.rerun()
 
 
 if not projects and page != "Client registration":
