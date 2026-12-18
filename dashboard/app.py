@@ -17,7 +17,6 @@ sys.path.insert(0, str(BASE_DIR))
 load_dotenv(BASE_DIR / ".env")
 
 for secret_name in (
-    "DEMO_MODE",
     "BOSS_USERNAME",
     "BOSS_PASSWORD",
     "GOOGLE_SHEET_ID",
@@ -50,23 +49,6 @@ st.set_page_config(
 )
 
 initialize_database()
-
-demo_mode = os.getenv("DEMO_MODE", "").strip().lower() in ("1", "true", "yes")
-if demo_mode:
-    with get_db() as db:
-        project_count = db.execute("SELECT COUNT(*) FROM projects").fetchone()[0]
-    if project_count == 0:
-        create_project(
-            "RocketBean Demo",
-            "https://rocketbean.com/",
-            email="demo@example.com",
-            category="Coffee",
-            country="India",
-            audience="Coffee consumers and businesses",
-            services="Coffee sourcing, roasting and serving",
-            seo_goals="Improve local SEO and answer-engine visibility",
-            competitors=["https://example.com/"],
-        )
 
 EMPLOYEES = [
     ("Project Manager", "project-manager", ":material/manage_accounts:", "Coordinates the agency"),
@@ -137,22 +119,15 @@ projects, tasks, logs, reports, emails, evidence = load_cached_data()
 
 if "boss_authenticated" not in st.session_state:
     st.session_state.boss_authenticated = False
-if "show_boss_login" not in st.session_state:
-    st.session_state.show_boss_login = False
 
 expected_user = os.getenv("BOSS_USERNAME")
 expected_password = os.getenv("BOSS_PASSWORD")
-guest_mode = demo_mode and not st.session_state.show_boss_login
 
-if not demo_mode and (not expected_user or not expected_password):
+if not expected_user or not expected_password:
     st.error("Boss login is not configured. Set BOSS_USERNAME and BOSS_PASSWORD in the project .env file.")
     st.stop()
 
-if demo_mode and st.session_state.show_boss_login and (not expected_user or not expected_password):
-    st.error("Boss login is not configured.")
-    st.stop()
-
-if (not demo_mode or st.session_state.show_boss_login) and not st.session_state.boss_authenticated:
+if not st.session_state.boss_authenticated:
     st.markdown("## Boss Command Center")
     st.caption("SearchPilot AI - autonomous SEO and AEO agency")
     with st.container(border=True):
@@ -309,14 +284,10 @@ def pm_answer(prompt):
 
 with st.sidebar:
     st.markdown("### SearchPilot AI")
-    st.caption("Public guest demo" if guest_mode else "Boss Command Center")
-    if guest_mode and st.button("Boss login", icon=":material/login:", width="stretch"):
-        st.session_state.show_boss_login = True
-        st.rerun()
-    workspace_pages = (
-        ["Overview", "Live task board", "Reports", "Employee overview"]
-        if guest_mode
-        else [
+    st.caption("Boss Command Center")
+    page = st.radio(
+        "Workspace",
+        [
             "Overview",
             "Assign task",
             "Live task board",
@@ -325,22 +296,16 @@ with st.sidebar:
             "Employee chat",
             "Employee overview",
             "Client registration",
-        ]
-    )
-    page = st.radio(
-        "Workspace",
-        workspace_pages,
+        ],
         label_visibility="collapsed",
     )
     st.markdown("---")
-    if not guest_mode and st.button("Sign out", icon=":material/logout:", width="stretch"):
+    if st.button("Sign out", icon=":material/logout:", width="stretch"):
         st.session_state.boss_authenticated = False
-        if demo_mode:
-            st.session_state.show_boss_login = False
         st.rerun()
 
 
-if not projects and page != "Client registration" and not guest_mode:
+if not projects and page != "Client registration":
     st.info("Register the first client before using agency operations.")
     page = "Client registration"
 
@@ -466,19 +431,16 @@ elif page == "Live task board":
             st.write("**Status:**", normalize_status(task["status"]))
             st.write("**Output:**", task["output"] or "No output recorded")
             st.write("**Error / block reason:**", task["error"] or "None")
-            if not guest_mode:
-                b1, b2, b3 = st.columns(3)
-                if b1.button("Start", key=f"start_{task['task_id']}"):
-                    update_task_status(task["task_id"], "In Progress")
-                    st.rerun()
-                if b2.button("Complete", key=f"complete_{task['task_id']}"):
-                    update_task_status(task["task_id"], "Completed", output=task["output"] or "Task completed in the Boss Command Center.")
-                    st.rerun()
-                if b3.button("Block", key=f"block_{task['task_id']}"):
-                    update_task_status(task["task_id"], "Blocked", error="Waiting for clarification or external input.")
-                    st.rerun()
-            else:
-                st.caption("Guest demo: task actions are disabled.")
+            b1, b2, b3 = st.columns(3)
+            if b1.button("Start", key=f"start_{task['task_id']}"):
+                update_task_status(task["task_id"], "In Progress")
+                st.rerun()
+            if b2.button("Complete", key=f"complete_{task['task_id']}"):
+                update_task_status(task["task_id"], "Completed", output=task["output"] or "Task completed in the Boss Command Center.")
+                st.rerun()
+            if b3.button("Block", key=f"block_{task['task_id']}"):
+                update_task_status(task["task_id"], "Blocked", error="Waiting for clarification or external input.")
+                st.rerun()
 
 
 elif page == "Reports":
