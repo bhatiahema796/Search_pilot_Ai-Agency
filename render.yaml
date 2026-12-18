@@ -10,6 +10,8 @@ services:
       mountPath: /var/data
       sizeGB: 1
     envVars:
+      - key: DEMO_MODE
+        value: "false"
       - key: SEARCHPILOT_DB_PATH
         value: /var/data/searchpilot.db
       - key: BOSS_USERNAME
