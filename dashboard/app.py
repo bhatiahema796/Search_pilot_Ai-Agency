@@ -281,6 +281,7 @@ with st.sidebar:
             "Client registration",
             "ML dashboard",
             "PDS modules",
+            "Customer dataset",
         ],
         label_visibility="collapsed",
     )
@@ -291,7 +292,47 @@ if not projects and page != "Client registration":
     page = "Client registration"
 
 
-if page == "Overview":
+if page == "Customer dataset":
+    st.title("Customer content dataset")
+    st.caption(
+        "Public real-world proxy dataset for SearchPilot agency operations. "
+        "It is not a claim that these articles belong to a specific client."
+    )
+
+    customer_data_path = BASE_DIR / "data" / "external" / "raw" / "OnlineNewsPopularity.csv"
+    if not customer_data_path.exists():
+        st.error("Customer dataset is missing.")
+    else:
+        customer_data = pd.read_csv(customer_data_path)
+        customer_data.columns = customer_data.columns.str.strip()
+        c1, c2, c3 = st.columns(3)
+        c1.metric("Articles", f"{len(customer_data):,}")
+        c2.metric("Data fields", len(customer_data.columns))
+        c3.metric("Median shares", f"{customer_data['shares'].median():,.0f}")
+
+        st.subheader("Agency use")
+        st.write(
+            "Use this dataset as a sample real-world customer content corpus for "
+            "keyword/content planning, performance benchmarking, and model evaluation."
+        )
+
+        search = st.text_input("Filter URL", placeholder="example.com/article")
+        preview = customer_data
+        if search:
+            preview = preview[
+                preview["url"].astype(str).str.contains(search, case=False, na=False)
+            ]
+        st.dataframe(preview.head(100), hide_index=True, width="stretch")
+        st.download_button(
+            "Download customer dataset CSV",
+            preview.to_csv(index=False).encode("utf-8"),
+            "searchpilot_customer_dataset.csv",
+            "text/csv",
+            width="stretch",
+        )
+
+
+elif page == "Overview":
     st.title("Agency overview")
     running = sum(normalize_status(t["status"]) == "In Progress" for t in tasks)
     completed = sum(normalize_status(t["status"]) == "Completed" for t in tasks)
