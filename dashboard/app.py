@@ -11,7 +11,10 @@ import streamlit as st
 import joblib
 from dotenv import load_dotenv
 
-from dashboard.pds_modules import render_pds_modules
+try:
+    from dashboard.pds_modules import render_pds_modules
+except ModuleNotFoundError:
+    from pds_modules import render_pds_modules
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
