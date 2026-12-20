@@ -519,14 +519,14 @@ elif page == "Employee chat":
 
 
 elif page == "ML dashboard":
-    st.title("Breast cancer ML dashboard")
-    st.caption("Real Wisconsin breast cancer dataset from scikit-learn")
+    st.title("SearchPilot task completion model")
+    st.caption("Trained from existing SearchPilot SQLite task/project records")
 
-    model_path = BASE_DIR / "models" / "breast_cancer_model.joblib"
-    data_path = BASE_DIR / "data" / "processed" / "breast_cancer_processed.csv"
+    model_path = BASE_DIR / "models" / "searchpilot_task_completion.joblib"
+    data_path = BASE_DIR / "data" / "processed" / "searchpilot_tasks_processed.csv"
 
     if not model_path.exists() or not data_path.exists():
-        st.error("ML artifacts are missing. Run python scripts/train_ml.py first.")
+        st.error("ML artifacts are missing. Run python scripts/train_searchpilot_task_model.py.")
     else:
         ml_role = st.segmented_control(
             "Dashboard",
@@ -534,30 +534,38 @@ elif page == "ML dashboard":
             default="User / Analyst",
         )
         ml_data = pd.read_csv(data_path)
-        feature_names = [column for column in ml_data.columns if column != "target"]
+        feature_names = [column for column in ml_data.columns if column != "target_completed"]
+        categorical = ["employee", "priority", "assigned_by", "project_status", "category", "country"]
 
         if ml_role == "Admin":
             st.subheader("Model and dataset administration")
             c1, c2, c3 = st.columns(3)
             c1.metric("Training rows", len(ml_data))
             c2.metric("Features", len(feature_names))
-            c3.metric("Model file", model_path.name)
+            c3.metric("Completed labels", int(ml_data["target_completed"].sum()))
+            st.warning("Demonstration model from 79 records; not reliable for production decisions.")
             st.dataframe(ml_data.head(20), hide_index=True)
             st.download_button(
                 "Download processed dataset",
                 ml_data.to_csv(index=False).encode("utf-8"),
-                "breast_cancer_processed.csv",
+                "searchpilot_tasks_processed.csv",
                 "text/csv",
                 width="stretch",
             )
         else:
             st.subheader("Prediction")
             selected = {}
-            for index, name in enumerate(feature_names):
+            for name in categorical:
+                selected[name] = st.text_input(
+                    name,
+                    value=ml_data[name].mode().iloc[0],
+                    key=f"agency_sp_ml_{name}",
+                )
+            for index, name in enumerate([item for item in feature_names if item not in categorical]):
                 selected[name] = st.number_input(
                     name,
                     value=float(ml_data[name].median()),
-                    key=f"agency_ml_feature_{index}",
+                    key=f"agency_sp_ml_feature_{index}",
                 )
 
             if st.button("Predict", type="primary", width="stretch"):
@@ -565,9 +573,9 @@ elif page == "ML dashboard":
                 frame = pd.DataFrame([selected])
                 prediction = int(model.predict(frame)[0])
                 probability = float(model.predict_proba(frame)[0][prediction])
-                label = "Malignant" if prediction == 0 else "Benign"
-                st.success(f"Prediction: {label} ({probability:.1%} confidence)")
-                st.caption("For research/demonstration only; not medical advice.")
+                label = "Likely completed" if prediction == 1 else "Likely not completed"
+                st.success(f"Prediction: {label} ({probability:.1%} model probability)")
+                st.caption("Small-data demonstration; do not use for employee or client decisions.")
 
             st.subheader("Dataset overview")
             st.dataframe(ml_data.describe().T, width="stretch")

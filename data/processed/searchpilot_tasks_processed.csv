@@ -1,0 +1,80 @@
+employee,priority,assigned_by,project_status,category,country,has_services,has_goals,title_length,description_length,input_length,has_deadline,created_hour,created_weekday,target_completed
+keyword-researcher,Medium,Unknown,New Project,Cafe,Latvia,1,1,0,45,258,0,20,0,0
+seo-content-writer,Medium,Unknown,New Project,Cafe,Latvia,1,1,0,45,258,0,20,0,0
+technical-seo-auditor,Medium,Unknown,New Project,Cafe,Latvia,1,1,0,45,258,0,20,0,0
+aeo-specialist,Medium,Unknown,New Project,Cafe,Latvia,1,1,0,45,258,0,20,0,0
+competitor-analyst,Medium,Unknown,New Project,Cafe,Latvia,1,1,0,45,258,0,20,0,0
+performance-analyst,Medium,Unknown,New Project,Cafe,Latvia,1,1,0,45,258,0,20,0,0
+quality-auditor,Medium,Unknown,New Project,Cafe,Latvia,1,1,0,45,258,0,20,0,0
+keyword-researcher,Medium,Unknown,New Project,Unknown,Unknown,0,0,0,45,179,0,20,0,1
+seo-content-writer,Medium,Unknown,New Project,Unknown,Unknown,0,0,0,45,179,0,20,0,1
+technical-seo-auditor,Medium,Unknown,New Project,Unknown,Unknown,0,0,0,45,179,0,20,0,1
+aeo-specialist,Medium,Unknown,New Project,Unknown,Unknown,0,0,0,45,179,0,20,0,1
+competitor-analyst,Medium,Unknown,New Project,Unknown,Unknown,0,0,0,45,179,0,20,0,1
+performance-analyst,Medium,Unknown,New Project,Unknown,Unknown,0,0,0,45,179,0,20,0,1
+quality-auditor,Medium,Unknown,New Project,Unknown,Unknown,0,0,0,45,179,0,20,0,1
+keyword-researcher,Medium,Unknown,Quality Approved,cafffeeee,Latvia,1,1,0,21,197,0,9,1,1
+seo-content-writer,Medium,Unknown,Quality Approved,cafffeeee,Latvia,1,1,0,27,197,0,9,1,1
+technical-seo-auditor,Medium,Unknown,Quality Approved,cafffeeee,Latvia,1,1,0,34,197,0,9,1,1
+aeo-specialist,Medium,Unknown,Quality Approved,cafffeeee,Latvia,1,1,0,49,197,0,9,1,1
+competitor-analyst,Medium,Unknown,Quality Approved,cafffeeee,Latvia,1,1,0,37,197,0,9,1,1
+performance-analyst,Medium,Unknown,Quality Approved,cafffeeee,Latvia,1,1,0,38,197,0,9,1,1
+quality-auditor,Medium,Unknown,Quality Approved,cafffeeee,Latvia,1,1,0,44,197,0,9,1,1
+keyword-researcher,Medium,Unknown,Quality Review Incomplete,Asian food,Latvia,1,1,0,21,212,0,10,1,1
+seo-content-writer,Medium,Unknown,Quality Review Incomplete,Asian food,Latvia,1,1,0,27,212,0,10,1,1
+technical-seo-auditor,Medium,Unknown,Quality Review Incomplete,Asian food,Latvia,1,1,0,34,212,0,10,1,1
+aeo-specialist,Medium,Unknown,Quality Review Incomplete,Asian food,Latvia,1,1,0,49,212,0,10,1,1
+competitor-analyst,Medium,Unknown,Quality Review Incomplete,Asian food,Latvia,1,1,0,37,212,0,10,1,1
+performance-analyst,Medium,Unknown,Quality Review Incomplete,Asian food,Latvia,1,1,0,38,212,0,10,1,0
+quality-auditor,Medium,Unknown,Quality Review Incomplete,Asian food,Latvia,1,1,0,44,212,0,10,1,0
+keyword-researcher,Medium,Unknown,Quality Review Incomplete,cafffeeee,Latvia,1,1,0,21,183,0,10,1,0
+seo-content-writer,Medium,Unknown,Quality Review Incomplete,cafffeeee,Latvia,1,1,0,27,183,0,10,1,0
+technical-seo-auditor,Medium,Unknown,Quality Review Incomplete,cafffeeee,Latvia,1,1,0,34,183,0,10,1,0
+aeo-specialist,Medium,Unknown,Quality Review Incomplete,cafffeeee,Latvia,1,1,0,49,183,0,10,1,0
+competitor-analyst,Medium,Unknown,Quality Review Incomplete,cafffeeee,Latvia,1,1,0,37,183,0,10,1,0
+performance-analyst,Medium,Unknown,Quality Review Incomplete,cafffeeee,Latvia,1,1,0,38,183,0,10,1,0
+quality-auditor,Medium,Unknown,Quality Review Incomplete,cafffeeee,Latvia,1,1,0,44,183,0,10,1,0
+keyword-researcher,High,Boss,Quality Review Incomplete,cafffeeee,Latvia,1,1,29,64,0,1,11,4,1
+keyword-researcher,High,Boss,Quality Review Incomplete,cafffeeee,Latvia,1,1,32,86,0,1,11,4,1
+seo-content-writer,Medium,Boss,Quality Review Incomplete,cafffeeee,Latvia,1,1,59,59,0,1,11,4,1
+keyword-researcher,High,Boss,Quality Review Incomplete,cafffeeee,Latvia,1,1,32,86,0,1,11,4,1
+seo-content-writer,Medium,Boss,Quality Review Incomplete,cafffeeee,Latvia,1,1,59,59,0,1,11,4,1
+keyword-researcher,Medium,Unknown,Quality Review Incomplete,Unknown,Unknown,0,0,0,21,181,0,16,2,1
+seo-content-writer,Medium,Unknown,Quality Review Incomplete,Unknown,Unknown,0,0,0,27,181,0,16,2,1
+technical-seo-auditor,Medium,Unknown,Quality Review Incomplete,Unknown,Unknown,0,0,0,34,181,0,16,2,1
+aeo-specialist,Medium,Unknown,Quality Review Incomplete,Unknown,Unknown,0,0,0,49,181,0,16,2,1
+competitor-analyst,Medium,Unknown,Quality Review Incomplete,Unknown,Unknown,0,0,0,37,181,0,16,2,0
+performance-analyst,Medium,Unknown,Quality Review Incomplete,Unknown,Unknown,0,0,0,38,181,0,16,2,1
+quality-auditor,Medium,Unknown,Quality Review Incomplete,Unknown,Unknown,0,0,0,44,181,0,16,2,0
+project-manager,Low,Boss,Quality Review Incomplete,Unknown,Unknown,0,0,27,270,0,1,18,2,1
+project-manager,High,Boss,Quality Review Incomplete,Unknown,Unknown,0,0,27,270,0,1,18,2,1
+project-manager,Low,Boss,Quality Review Incomplete,Unknown,Unknown,0,0,27,270,0,1,18,2,1
+project-manager,High,Boss,Quality Review Incomplete,Unknown,Unknown,0,0,27,270,0,1,18,2,1
+keyword-researcher,Medium,Unknown,New Project,Cafe,Latvia,1,1,0,21,258,0,9,6,0
+seo-content-writer,Medium,Unknown,New Project,Cafe,Latvia,1,1,0,27,258,0,9,6,0
+technical-seo-auditor,Medium,Unknown,New Project,Cafe,Latvia,1,1,0,34,258,0,9,6,0
+aeo-specialist,Medium,Unknown,New Project,Cafe,Latvia,1,1,0,49,258,0,9,6,0
+competitor-analyst,Medium,Unknown,New Project,Cafe,Latvia,1,1,0,37,258,0,9,6,0
+performance-analyst,Medium,Unknown,New Project,Cafe,Latvia,1,1,0,38,258,0,9,6,0
+quality-auditor,Medium,Unknown,New Project,Cafe,Latvia,1,1,0,44,258,0,9,6,0
+keyword-researcher,Medium,Unknown,New Project,Cafe,Latvia,1,1,0,21,258,0,9,6,0
+seo-content-writer,Medium,Unknown,New Project,Cafe,Latvia,1,1,0,27,258,0,9,6,0
+technical-seo-auditor,Medium,Unknown,New Project,Cafe,Latvia,1,1,0,34,258,0,9,6,0
+aeo-specialist,Medium,Unknown,New Project,Cafe,Latvia,1,1,0,49,258,0,9,6,0
+competitor-analyst,Medium,Unknown,New Project,Cafe,Latvia,1,1,0,37,258,0,9,6,0
+performance-analyst,Medium,Unknown,New Project,Cafe,Latvia,1,1,0,38,258,0,9,6,0
+quality-auditor,Medium,Unknown,New Project,Cafe,Latvia,1,1,0,44,258,0,9,6,0
+keyword-researcher,Medium,Unknown,New Project,Cafe,Latvia,1,1,0,21,258,0,9,6,0
+seo-content-writer,Medium,Unknown,New Project,Cafe,Latvia,1,1,0,27,258,0,9,6,0
+technical-seo-auditor,Medium,Unknown,New Project,Cafe,Latvia,1,1,0,34,258,0,9,6,0
+aeo-specialist,Medium,Unknown,New Project,Cafe,Latvia,1,1,0,49,258,0,9,6,0
+competitor-analyst,Medium,Unknown,New Project,Cafe,Latvia,1,1,0,37,258,0,9,6,0
+performance-analyst,Medium,Unknown,New Project,Cafe,Latvia,1,1,0,38,258,0,9,6,0
+quality-auditor,Medium,Unknown,New Project,Cafe,Latvia,1,1,0,44,258,0,9,6,0
+keyword-researcher,Medium,Unknown,New Project,Cafe,Latvia,1,1,0,21,258,0,9,6,0
+seo-content-writer,Medium,Unknown,New Project,Cafe,Latvia,1,1,0,27,258,0,9,6,0
+technical-seo-auditor,Medium,Unknown,New Project,Cafe,Latvia,1,1,0,34,258,0,9,6,0
+aeo-specialist,Medium,Unknown,New Project,Cafe,Latvia,1,1,0,49,258,0,9,6,0
+competitor-analyst,Medium,Unknown,New Project,Cafe,Latvia,1,1,0,37,258,0,9,6,0
+performance-analyst,Medium,Unknown,New Project,Cafe,Latvia,1,1,0,38,258,0,9,6,0
+quality-auditor,Medium,Unknown,New Project,Cafe,Latvia,1,1,0,44,258,0,9,6,0
