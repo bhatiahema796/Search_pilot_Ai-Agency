@@ -11,6 +11,8 @@ import streamlit as st
 import joblib
 from dotenv import load_dotenv
 
+from dashboard.pds_modules import render_pds_modules
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
 sys.path.insert(0, str(BASE_DIR))
@@ -278,6 +280,7 @@ with st.sidebar:
             "Employee overview",
             "Client registration",
             "ML dashboard",
+            "PDS modules",
         ],
         label_visibility="collapsed",
     )
@@ -583,6 +586,10 @@ elif page == "ML dashboard":
 
             st.subheader("Dataset overview")
             st.dataframe(ml_data.describe().T, width="stretch")
+
+
+elif page == "PDS modules":
+    render_pds_modules()
 
 
 elif page == "Employee overview":

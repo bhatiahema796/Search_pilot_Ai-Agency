@@ -1,0 +1,6 @@
+random_seed: 42
+public_dataset:
+  raw_path: data/external/raw/OnlineNewsPopularity.csv
+  processed_path: data/external/processed/online_news_popularity_processed.csv
+model:
+  output_path: models/public_website_popularity.joblib
