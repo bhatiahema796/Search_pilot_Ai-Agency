@@ -47,9 +47,24 @@ if role == "Admin":
     )
 else:
     st.subheader("Prediction")
+    st.caption("Enter feature values or load the sample input CSV.")
+    uploaded = st.file_uploader("Upload sample input CSV", type=["csv"])
+    uploaded_values = {}
+    if uploaded:
+        try:
+            uploaded_frame = pd.read_csv(uploaded)
+            missing = [name for name in feature_names if name not in uploaded_frame.columns]
+            if missing:
+                st.error("Missing columns: " + ", ".join(missing))
+            else:
+                for name in feature_names:
+                    uploaded_values[name] = float(uploaded_frame.iloc[0][name])
+        except Exception as error:
+            st.error(f"Could not read uploaded CSV: {error}")
+
     selected = {}
     for index, name in enumerate(feature_names):
-        default = float(data[name].median())
+        default = uploaded_values.get(name, float(data[name].median()))
         selected[name] = st.number_input(name, value=default, key=f"feature_{index}")
 
     if st.button("Predict", type="primary", width="stretch"):
