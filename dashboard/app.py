@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pandas as pd
 import streamlit as st
+import joblib
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -271,6 +272,7 @@ with st.sidebar:
             "Employee chat",
             "Employee overview",
             "Client registration",
+            "ML dashboard",
         ],
         label_visibility="collapsed",
     )
@@ -514,6 +516,61 @@ elif page == "Employee chat":
             response = "I have no open tasks. I am currently idle and ready for a new assignment."
         add_chat(employee_slug, "assistant", response)
         st.rerun()
+
+
+elif page == "ML dashboard":
+    st.title("Breast cancer ML dashboard")
+    st.caption("Real Wisconsin breast cancer dataset from scikit-learn")
+
+    model_path = BASE_DIR / "models" / "breast_cancer_model.joblib"
+    data_path = BASE_DIR / "data" / "processed" / "breast_cancer_processed.csv"
+
+    if not model_path.exists() or not data_path.exists():
+        st.error("ML artifacts are missing. Run python scripts/train_ml.py first.")
+    else:
+        ml_role = st.segmented_control(
+            "Dashboard",
+            ["User / Analyst", "Admin"],
+            default="User / Analyst",
+        )
+        ml_data = pd.read_csv(data_path)
+        feature_names = [column for column in ml_data.columns if column != "target"]
+
+        if ml_role == "Admin":
+            st.subheader("Model and dataset administration")
+            c1, c2, c3 = st.columns(3)
+            c1.metric("Training rows", len(ml_data))
+            c2.metric("Features", len(feature_names))
+            c3.metric("Model file", model_path.name)
+            st.dataframe(ml_data.head(20), hide_index=True)
+            st.download_button(
+                "Download processed dataset",
+                ml_data.to_csv(index=False).encode("utf-8"),
+                "breast_cancer_processed.csv",
+                "text/csv",
+                width="stretch",
+            )
+        else:
+            st.subheader("Prediction")
+            selected = {}
+            for index, name in enumerate(feature_names):
+                selected[name] = st.number_input(
+                    name,
+                    value=float(ml_data[name].median()),
+                    key=f"agency_ml_feature_{index}",
+                )
+
+            if st.button("Predict", type="primary", width="stretch"):
+                model = joblib.load(model_path)
+                frame = pd.DataFrame([selected])
+                prediction = int(model.predict(frame)[0])
+                probability = float(model.predict_proba(frame)[0][prediction])
+                label = "Malignant" if prediction == 0 else "Benign"
+                st.success(f"Prediction: {label} ({probability:.1%} confidence)")
+                st.caption("For research/demonstration only; not medical advice.")
+
+            st.subheader("Dataset overview")
+            st.dataframe(ml_data.describe().T, width="stretch")
 
 
 elif page == "Employee overview":
