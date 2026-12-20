@@ -1,0 +1,4 @@
+random_seed: 42
+test_size: 0.2
+model: logistic_regression
+dataset: sklearn.breast_cancer

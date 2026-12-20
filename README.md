@@ -10,6 +10,31 @@
 
 SearchPilot AI is a custom Python-based AI agency that automates SEO and Answer Engine Optimization (AEO) tasks using eight specialized AI employees.
 
+This repository also includes an additional reproducible machine-learning application
+using scikit-learn's real, built-in Breast Cancer Wisconsin dataset. No external
+dataset download or API key is required for the ML application.
+
+## Machine-learning application
+
+- Source: `src/`
+- Streamlit app: `app/streamlit_app.py`
+- Raw and processed datasets: `data/raw/` and `data/processed/`
+- Trained model: `models/breast_cancer_model.joblib`
+- Executed notebooks: `notebooks/01_` through `06_`
+- HTML exports: matching `notebooks/*.html`
+
+Generate the dataset and model:
+
+```bash
+python scripts/train_ml.py
+```
+
+Run the ML dashboard:
+
+```bash
+python -m streamlit run app/streamlit_app.py
+```
+
 
 
 A Project Manager coordinates employee tasks, while a Quality Auditor reviews their reports before approval.

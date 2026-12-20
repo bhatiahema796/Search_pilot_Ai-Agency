@@ -7,7 +7,8 @@ __pycache__/
 
 logs/
 reports/
-data/
+data/*.db
+data/*.sqlite
 database/*.db
 database/*.sqlite
 integrations/google_service_account.json
