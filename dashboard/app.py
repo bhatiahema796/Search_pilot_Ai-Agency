@@ -47,7 +47,6 @@ from shared.project_runner import run_project
 from shared.ai_engine import ask_ai
 from integrations.google_sheets import log_task
 from shared.boss_task_runner import start_boss_task
-from shared.pds_auth import authenticate, audit, ensure_test_users
 
 st.set_page_config(
     page_title="SearchPilot AI - Boss Command Center",
@@ -56,37 +55,6 @@ st.set_page_config(
 )
 
 initialize_database()
-ensure_test_users()
-
-if "auth" not in st.session_state:
-    st.session_state.auth = None
-if "auth_time" not in st.session_state:
-    st.session_state.auth_time = None
-
-timeout_minutes = int(os.getenv("PDS_SESSION_TIMEOUT_MINUTES", "30"))
-if st.session_state.auth_time:
-    elapsed = (datetime.now(timezone.utc) - st.session_state.auth_time).total_seconds() / 60
-    if elapsed >= timeout_minutes:
-        st.session_state.auth = None
-        st.session_state.auth_time = None
-
-if st.session_state.auth is None:
-    st.title("SearchPilot AI sign in")
-    username = st.text_input("Username")
-    password = st.text_input("Password", type="password")
-    if st.button("Sign in", type="primary", width="stretch"):
-        authenticated = authenticate(username, password)
-        if authenticated:
-            st.session_state.auth = authenticated
-            st.session_state.auth_time = datetime.now(timezone.utc)
-            audit(authenticated["username"], "login", "Successful login")
-            st.rerun()
-        else:
-            audit(username or "unknown", "login_failed", "Invalid credentials")
-            st.error("Invalid username or password.")
-    st.stop()
-
-current_role = st.session_state.auth["role"]
 
 EMPLOYEES = [
     ("Project Manager", "project-manager", ":material/manage_accounts:", "Coordinates the agency"),
@@ -297,42 +265,23 @@ def pm_answer(prompt):
 
 with st.sidebar:
     st.markdown("### SearchPilot AI")
-    st.caption(f"{current_role} workspace")
-    admin_pages = [
-        "Overview",
-        "Assign task",
-        "Live task board",
-        "Reports",
-        "Project Manager chat",
-        "Employee chat",
-        "Employee overview",
-        "Client registration",
-        "ML dashboard",
-    ]
-    analyst_pages = [
-        "Overview",
-        "Live task board",
-        "Reports",
-        "Employee overview",
-        "ML dashboard",
-    ]
+    st.caption("Boss Command Center")
     page = st.radio(
         "Workspace",
-        admin_pages if current_role == "Admin" else analyst_pages,
+        [
+            "Overview",
+            "Assign task",
+            "Live task board",
+            "Reports",
+            "Project Manager chat",
+            "Employee chat",
+            "Employee overview",
+            "Client registration",
+            "ML dashboard",
+        ],
         label_visibility="collapsed",
     )
     st.markdown("---")
-    if st.button("Sign out", width="stretch"):
-        audit(st.session_state.auth["username"], "logout", "User signed out")
-        st.session_state.auth = None
-        st.session_state.auth_time = None
-        st.rerun()
-
-allowed_pages = admin_pages if current_role == "Admin" else analyst_pages
-if page not in allowed_pages:
-    audit(st.session_state.auth["username"], "access_denied", f"Attempted page: {page}")
-    st.error("You do not have permission to open this page.")
-    st.stop()
 
 if not projects and page != "Client registration":
     st.info("Register the first client before using agency operations.")
